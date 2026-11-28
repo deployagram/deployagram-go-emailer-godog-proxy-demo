@@ -10,7 +10,13 @@ import (
 
 	"github.com/cucumber/godog"
 	"github.com/deployagram/deployagram-go-emailer-godog-proxy-demo/emailer"
+	"github.com/deployagram/deployagram-go/core"
+	godogdeployagram "github.com/deployagram/deployagram-go/godog"
+	"github.com/deployagram/deployagram-go/gotest"
 )
+
+// proxyConfig routes ORG_ctm_01m33xaqvq0975h46w6bb18098:DontForget -> Emailer through the Proxy, which reaches the Emailer on the host.
+var proxyConfig = core.Route("ORG_ctm_01m33xaqvq0975h46w6bb18098:DontForget", "Emailer", "Emailer/email", "http://host.docker.internal:8080/Emailer/email")
 
 const emailPath = "/Emailer/email"
 
@@ -48,6 +54,10 @@ type emailerScenario struct {
 
 func initializeScenario(sc *godog.ScenarioContext) {
 	s := &emailerScenario{}
+	godogdeployagram.Instrument(sc, godogdeployagram.Config{
+		Name:        "ReceiveEmailFeatures",
+		ProxyConfig: func() map[string]string { return proxyConfig },
+	})
 	sc.Step(`^the Emailer is running$`, s.theEmailerIsRunning)
 	sc.Step(`^an email is posted with the subject "([^"]*)"$`, s.anEmailIsPosted)
 	sc.Step(`^malformed JSON is posted$`, s.malformedJSONIsPosted)
@@ -64,7 +74,7 @@ func initializeScenario(sc *godog.ScenarioContext) {
 
 func (s *emailerScenario) theEmailerIsRunning() error {
 	s.app = emailer.New(":8080")
-	s.baseURL = "http://localhost:8080"
+	s.baseURL = gotest.Environment().ProxyURL
 	return s.app.Start()
 }
 
