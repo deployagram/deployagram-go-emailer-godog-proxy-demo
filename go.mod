@@ -1,12 +1,20 @@
 module github.com/deployagram/deployagram-go-emailer-godog-proxy-demo
 
-go 1.25.5
+go 1.26.0
 
-require github.com/cucumber/godog v0.16.0
+require (
+	github.com/cucumber/godog v0.16.0
+	github.com/deployagram/deployagram-go/core v0.1.1
+	github.com/deployagram/deployagram-go/godog v0.1.2
+	github.com/deployagram/deployagram-go/gotest v0.1.1
+)
 
 require (
 	github.com/cucumber/gherkin/go/v42 v42.0.0 // indirect
 	github.com/cucumber/messages/go/v34 v34.2.0 // indirect
+	github.com/deployagram/deployagram-go/api v0.1.1 // indirect
+	github.com/deployagram/deployagram-go/environment v0.1.2 // indirect
+	github.com/deployagram/deployagram-go/logger-client v0.1.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
 	github.com/hashicorp/go-memdb v1.3.5 // indirect
